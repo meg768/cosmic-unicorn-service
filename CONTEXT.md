@@ -179,3 +179,10 @@ The Pico-side project is:
 ```
 
 It downloads text images and CUF animations from this service.
+
+## Aktuell drift – 2026-12-02
+- Apptjänsten kör på pi-kato i /home/pi/cosmic-unicorn-service. PM2-processen cosmic-unicorn-service startar .venv/bin/gunicorn med --interpreter none och argumenten app:app --bind 192.168.86.41:3005. Processlistan är sparad för automatisk start.
+- Apache och HTTPS för cosmic-unicorn.egelberg.se kör på pi-apache, som proxar till http://192.168.86.41:3005/. Routerns TCP 80/443 pekar på pi-apache (192.168.86.38 vid ändringen). Apache/Certbot är avinstallerade på pi-kato.
+- Python 3.11-venv är återuppbyggd med motsvarande paketversioner. libfribidi0 krävs för Raqm/Pillows typsättning; text-BMP och CUF-animation är verifierade byte för byte mot tidigare drift.
+- Pi-apache har bara webbfronten, webbfiler och HTTPS samt nödvändiga system-/administrationstjänster. Ingen Cosmic Unicorn-app, PM2 eller Node.js kör där. Pico-enheten har inte ändrats.
+- Denna daterade driftnotering ersätter tidigare loopback-adress och Apache-placering ovan. Kontrollera bindning/proxy om pi-katos IP-adress ändras. Samtliga 20 publika webbkontroller passerar.
